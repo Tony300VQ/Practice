@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b33">
+  <title>English Expressions Quiz</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #101b33;
+      --navy-soft: #1b2a49;
+      --paper: #f4f6fb;
+      --card: #ffffff;
+      --ink: #18243b;
+      --muted: #69758b;
+      --line: #e3e8f1;
+      --accent: #5b6df6;
+      --accent-light: #eef0ff;
+      --good: #168454;
+      --good-bg: #eaf8f1;
+      --bad: #c33b4b;
+      --bad-bg: #fff0f1;
+      --shadow: 0 22px 60px rgba(16, 27, 51, .11);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 18px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 12% 8%, #e7eaff 0, transparent 27%),
+                  radial-gradient(circle at 90% 90%, #e5f4f0 0, transparent 25%), var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .app { width: min(100%, 760px); }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--navy); margin: 0 0 18px 4px; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: var(--navy); color: white; font-weight: 800; letter-spacing: -.04em; box-shadow: 0 8px 18px rgba(16,27,51,.18); }
+    .brand small { display:block; margin-top: 2px; color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+    .brand strong { font-size: 15px; letter-spacing: -.02em; }
+    .panel { background: var(--card); border: 1px solid rgba(226,232,242,.9); border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; }
+    .hero { background: linear-gradient(125deg, var(--navy), #24365e); padding: 30px 34px 27px; color: white; position: relative; overflow: hidden; }
+    .hero::after { content:""; position:absolute; width:230px; height:230px; border:1px solid rgba(255,255,255,.11); border-radius:50%; right:-55px; top:-125px; box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 58px rgba(255,255,255,.025); }
+    .eyebrow { color:#b9c5ff; font-size:11px; letter-spacing:.16em; font-weight:800; text-transform:uppercase; margin:0 0 10px; position:relative; z-index:1; }
+    h1 { margin:0; font-size:clamp(26px, 5vw, 36px); line-height:1.12; letter-spacing:-.045em; position:relative; z-index:1; }
+    .subtitle { color:#d4dcf0; margin:10px 0 0; font-size:14px; line-height:1.55; max-width:520px; position:relative; z-index:1; }
+    .content { padding: 28px 34px 34px; }
+    .setup-row { display:flex; align-items:end; justify-content:space-between; gap:18px; margin-bottom:22px; }
+    .field label { display:block; color:#56637a; font-size:12px; font-weight:750; margin-bottom:8px; }
+    select { appearance:none; min-width:210px; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:12px; padding:11px 38px 11px 13px; font:inherit; font-size:14px; font-weight:650; outline:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2369758b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 13px center; }
+    select:focus-visible, button:focus-visible { outline:3px solid rgba(91,109,246,.26); outline-offset:2px; }
+    .stats { display:flex; gap:9px; flex-wrap:wrap; justify-content:flex-end; }
+    .stat { background:#f5f7fc; border:1px solid #edf0f6; color:#66738a; border-radius:10px; padding:8px 11px; font-size:12px; white-space:nowrap; }
+    .stat b { color:var(--navy); font-variant-numeric:tabular-nums; }
+    .progress-wrap { margin-bottom:26px; }
+    .progress-meta { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; font-weight:650; margin-bottom:9px; }
+    .progress-track { height:7px; background:#edf0f6; border-radius:99px; overflow:hidden; }
+    .progress-fill { height:100%; width:0; background:linear-gradient(90deg,#6878ff,#8792ff); border-radius:99px; transition:width .3s ease; }
+    .question-label { color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:.13em; font-weight:850; margin-bottom:10px; }
+    .prompt { font-size:clamp(19px,3.5vw,24px); line-height:1.45; font-weight:700; letter-spacing:-.025em; margin:0 0 22px; }
+    .options { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+    .option { width:100%; text-align:left; cursor:pointer; border:1px solid var(--line); border-radius:14px; background:#fff; color:var(--ink); min-height:64px; padding:14px 15px; display:flex; align-items:center; gap:12px; font:inherit; font-size:14px; line-height:1.4; font-weight:650; transition:border-color .16s, background .16s, transform .16s, box-shadow .16s; }
+    .option:hover:not(:disabled) { border-color:#aab3ff; background:#fafaff; transform:translateY(-1px); box-shadow:0 7px 18px rgba(49,62,117,.07); }
+    .option:disabled { cursor:default; }
+    .letter { flex:0 0 27px; height:27px; width:27px; border-radius:8px; display:grid; place-items:center; background:#f0f2f8; color:#68748b; font-size:12px; font-weight:800; }
+    .option.correct { border-color:#8bd3ae; background:var(--good-bg); color:#126c45; }
+    .option.correct .letter { background:#cceedd; color:#126c45; }
+    .option.wrong { border-color:#f0a9b0; background:var(--bad-bg); color:#a92e3e; }
+    .option.wrong .letter { background:#ffdade; color:#a92e3e; }
+    .option.muted { opacity:.62; }
+    .feedback { display:none; margin-top:19px; padding:15px 17px; border-radius:13px; font-size:14px; line-height:1.55; }
+    .feedback.show { display:block; animation:pop .2s ease-out; }
+    .feedback.good { background:var(--good-bg); color:#126c45; }
+    .feedback.bad { background:var(--bad-bg); color:#9e2e3c; }
+    .feedback strong { font-weight:850; }
+    .answer-term { display:block; font-size:16px; margin-top:3px; }
+    .actions { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:22px; }
+    .hint { font-size:12px; color:#8490a4; }
+    .btn { border:0; border-radius:12px; padding:13px 19px; font:inherit; font-weight:750; cursor:pointer; transition:transform .15s, filter .15s; }
+    .btn:hover { filter:brightness(1.04); transform:translateY(-1px); }
+    .btn-primary { color:#fff; background:var(--accent); box-shadow:0 8px 16px rgba(91,109,246,.22); }
+    .btn-secondary { color:#42506a; background:#eef1f7; }
+    .btn:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+    .result { display:none; text-align:center; padding:14px 0 0; }
+    .result.show { display:block; }
+    .result-icon { width:72px; height:72px; display:grid; place-items:center; border-radius:22px; margin:0 auto 16px; background:var(--accent-light); font-size:31px; }
+    .result h2 { font-size:29px; letter-spacing:-.04em; margin:0 0 8px; }
+    .result p { color:var(--muted); margin:0; line-height:1.6; }
+    .score-ring { font-size:39px; color:var(--navy); font-weight:850; letter-spacing:-.05em; margin:18px 0 4px; font-variant-numeric:tabular-nums; }
+    .review { margin:25px 0 0; text-align:left; border-top:1px solid var(--line); padding-top:20px; }
+    .review h3 { font-size:14px; margin:0 0 12px; }
+    .review-item { background:#f8f9fc; border:1px solid #edf0f5; border-radius:11px; padding:11px 13px; margin:8px 0; font-size:13px; line-height:1.5; }
+    .review-item strong { display:block; color:var(--navy); margin-bottom:3px; }
+    .result-actions { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:23px; }
+    .footer { text-align:center; color:#8b96a9; font-size:11px; margin-top:16px; }
+    @keyframes pop { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:600px) {
+      body { padding:17px 11px; align-items:start; }
+      .hero { padding:25px 22px 23px; }
+      .content { padding:23px 20px 25px; }
+      .setup-row { align-items:stretch; flex-direction:column; gap:13px; }
+      select { width:100%; }
+      .stats { justify-content:flex-start; }
+      .options { grid-template-columns:1fr; gap:9px; }
+      .option { min-height:56px; }
+      .actions { align-items:flex-start; flex-direction:column; }
+      .actions .btn { width:100%; }
+      .hint { order:2; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="brand">
+      <div class="brand-mark">EN</div>
+      <div><strong>English practice</strong><small>Vocabulary trainer</small></div>
+    </div>
+    <section class="panel">
+      <header class="hero">
+        <p class="eyebrow">Interactive multiple-choice quiz</p>
+        <h1>English Expressions</h1>
+        <p class="subtitle">Read the definition and choose the expression that matches it. Check your answer immediately and learn as you go.</p>
+      </header>
+      <div class="content">
+        <div id="quizView">
+          <div class="setup-row">
+            <div class="field">
+              <label for="questionCount">NUMBER OF QUESTIONS</label>
+              <select id="questionCount">
+                <option value="20">20 random questions</option>
+                <option value="50">50 random questions</option>
+                <option value="100">100 random questions</option>
+                <option value="190" selected>All 190 expressions</option>
+              </select>
+            </div>
+            <div class="stats">
+              <div class="stat">Correct: <b id="score">0</b></div>
+              <div class="stat">Remaining: <b id="remaining">190</b></div>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span id="progressText">Question 1 of 190</span><span id="progressPercent">0%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+          <div class="question-label">Choose the correct expression</div>
+          <h2 class="prompt" id="definition">Loading question…</h2>
+          <div class="options" id="options"></div>
+          <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+          <div class="actions">
+            <span class="hint" id="hint">Select one answer to see the correct expression.</span>
+            <button class="btn btn-primary" id="nextBtn" disabled>Next question →</button>
+          </div>
+        </div>
+        <div class="result" id="resultView" aria-live="polite">
+          <div class="result-icon">🏁</div>
+          <h2>Quiz completed!</h2>
+          <p id="resultMessage">You have finished the quiz.</p>
+          <div class="score-ring" id="finalScore">0 / 190</div>
+          <p id="finalPercent">0% correct</p>
+          <div class="review" id="review"></div>
+          <div class="result-actions">
+            <button class="btn btn-primary" id="retryBtn">Try again · Shuffle questions</button>
+            <button class="btn btn-secondary" id="retryMissedBtn" style="display:none">Retry missed questions</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="footer">190 expressions · Questions and answer choices are shuffled every time you start.</div>
+  </main>
+
+  <script>
+    const expressions = [{"term":"all along","definition":"From start to finish or throughout the entire time."},{"term":"all better","definition":"Fully recovered or completely cured."},{"term":"all over","definition":"Everywhere or throughout a place."},{"term":"all the rage","definition":"Currently trendy or popular right now."},{"term":"as a matter of fact","definition":"In reality or actually."},{"term":"at first","definition":"Initially or at the start of something."},{"term":"ballpark figure","definition":"A rough estimate or approximate number."},{"term":"basket case","definition":"Someone or something in a hopeless or useless state."},{"term":"better off","definition":"In a more advantageous or fortunate situation."},{"term":"big deal","definition":"Used dismissively to mean \"so what?\" or that something does not really matter."},{"term":"big shot","definition":"Someone who is very powerful, influential, or important."},{"term":"(to) bite off more than one can chew","definition":"To take on too much or more than you are able to handle."},{"term":"(to) blow it","definition":"To ruin a chance or miss an opportunity through a mistake."},{"term":"(to) blow things out of proportion","definition":"To exaggerate a situation or make more of it than is warranted."},{"term":"(to) break into","definition":"To enter or gain access to a profession or field."},{"term":"(to) break up with (someone)","definition":"To end a romantic relationship with a partner."},{"term":"(to) burn someone up","definition":"To make someone angry."},{"term":"(to) burn the midnight oil","definition":"To stay up late working or studying."},{"term":"(to) buy out","definition":"To buy an entire business or acquire someone else's share of it."},{"term":"(to) buy (some) time","definition":"To gain extra time in order to accomplish a specific goal."},{"term":"by a hair","definition":"Just barely, by a tiny margin, or by a small amount."},{"term":"(to) call it a night","definition":"To finish an activity or stop working for the remainder of the night."},{"term":"can't complain","definition":"To indicate that things are going well or that you are doing fine."},{"term":"(to) chill out","definition":"To calm down and relax."},{"term":"chitchat","definition":"Informal, light conversation or gossip."},{"term":"(to) come to an agreement","definition":"To reach a mutual understanding or decision."},{"term":"come on in","definition":"An invitation to enter."},{"term":"conventional wisdom","definition":"A belief or idea widely accepted by most people."},{"term":"(to) crank out","definition":"To produce things quickly or in a regular, routine way."},{"term":"cream of the crop","definition":"The best or finest individuals or items in a group."},{"term":"crunch time","definition":"A brief period of high pressure to meet a deadline or achieve a result."},{"term":"(to) crunch numbers","definition":"To do calculations, particularly financial or numerical ones."},{"term":"(to) cut it out","definition":"To stop doing something irritating or unwanted."},{"term":"(to) deliver the goods","definition":"To fulfill expectations or do what is needed and promised."},{"term":"(to) do one's best","definition":"To put in as much effort as possible."},{"term":"(to) do the trick","definition":"To work well and produce the result you want."},{"term":"Don't mention it!","definition":"A polite way to say \"you're welcome.\""},{"term":"dragon lady","definition":"A harsh or unpleasant woman who abuses her authority or power."},{"term":"(to) drive a hard bargain","definition":"To negotiate firmly and push for terms that benefit you most."},{"term":"fair and square","definition":"Honestly or according to the rules."},{"term":"feel free","definition":"An encouraging phrase telling someone to go ahead without hesitation."},{"term":"(to) figure out","definition":"To find a solution or determine an answer."},{"term":"(to) find out","definition":"To discover information or learn something new."},{"term":"first things first","definition":"To prioritize and deal with the most important matter or task before anything else."},{"term":"(to) fool around","definition":"To waste time or act in a silly, playful way."},{"term":"(to) foot the bill","definition":"To pay for something, especially an expensive bill or outing."},{"term":"for heaven's sake","definition":"An exclamation used to express strong feelings like surprise, frustration, or impatience."},{"term":"for sure","definition":"Definitely or without doubt."},{"term":"(to) freak out","definition":"To overreact or respond in an irrational or panicked way."},{"term":"from scratch","definition":"Starting completely from the beginning, such as making food with fresh ingredients instead of a pre-made mix."},{"term":"(to) get a handle on","definition":"To understand or get control over a situation or task."},{"term":"(to) get going","definition":"To begin working on something or to depart for a place."},{"term":"(to) get it","definition":"To understand something."},{"term":"(to) get on one's nerves","definition":"To irritate, bother, or annoy someone."},{"term":"(to) get one's act together","definition":"To become organized and begin functioning more effectively."},{"term":"(to) get out of the way","definition":"To step aside so something can pass or to stop getting in the way of someone's plans or activities."},{"term":"(to) get plastered","definition":"To become drunk."},{"term":"(to) get rid of","definition":"To dispose of, throw out, or free oneself from something."},{"term":"(to) get (something) straight","definition":"To understand or clarify something accurately."},{"term":"(to) get the ball rolling","definition":"To start an activity or process."},{"term":"(to) get the hang of (something)","definition":"To learn how to do something or develop an effective way of handling it."},{"term":"(to) get the show on the road","definition":"To start working or begin an activity or project."},{"term":"Give me a break","definition":"An expression used to call something ridiculous or outrageous."},{"term":"(to) give it one's best shot","definition":"To try as hard as possible to accomplish something."},{"term":"(to) give (someone) a ring","definition":"To call someone by telephone."},{"term":"(to) give up","definition":"To surrender, stop trying, or accept defeat."},{"term":"go ahead","definition":"To proceed or start doing something without hesitation."},{"term":"(to) go nuts","definition":"To react with strong excitement or enthusiasm."},{"term":"(to) go wrong","definition":"To make a mistake, malfunction, or fail to work properly."},{"term":"head over heels in love","definition":"Deeply and completely in love with someone."},{"term":"(to) help out","definition":"To assist or lend a hand to someone."},{"term":"(to) hold a grudge against (someone)","definition":"To stay angry or resentful toward someone over a past offense."},{"term":"How's it going?","definition":"A casual way to ask how someone is doing or how things are going."},{"term":"I'll say!","definition":"An enthusiastic way to say \"yes, definitely!\""},{"term":"in any case","definition":"Regardless of the facts or circumstances; certainly."},{"term":"in person","definition":"Face-to-face or physically present rather than remotely."},{"term":"in progress","definition":"Currently happening or underway."},{"term":"in reality","definition":"Actually or in fact."},{"term":"in that case","definition":"Given those conditions or in that situation."},{"term":"it looks like","definition":"Something seems probable or likely."},{"term":"(to) jump the gun","definition":"To begin taking action prematurely, before everyone else or before the right time."},{"term":"just kidding","definition":"Speaking playfully to make someone laugh rather than being serious."},{"term":"(to) keep posted","definition":"To give someone the latest updates or current information."},{"term":"(to) knock oneself out","definition":"To put a huge amount of effort into something, sometimes too much."},{"term":"(to) know one's stuff","definition":"To have strong knowledge or expertise in a particular area."},{"term":"(to) learn the ropes","definition":"To pick up the basic procedures or fundamentals of a job or activity."},{"term":"(to) lend a hand","definition":"To offer help or assistance."},{"term":"(to) let (someone) go","definition":"To dismiss or fire employees from a job."},{"term":"(to) level with (someone)","definition":"To speak openly, candidly, and honestly with someone."},{"term":"(to) lighten up","definition":"To relax and stop being overly serious."},{"term":"like a chicken with its head cut off","definition":"Acting in a frantic, nervous, or hysterical way."},{"term":"like crazy","definition":"Doing something very fast or with intense energy and enthusiasm."},{"term":"like pulling teeth","definition":"Extremely difficult or hard to get done."},{"term":"(to) live with it","definition":"To accept a tough situation or reality that cannot be changed."},{"term":"load off one's mind","definition":"A sense of relief once a worry or burden is removed."},{"term":"(to) look forward to","definition":"To anticipate a future event or experience with excitement."},{"term":"look like","definition":"To resemble or have a similar appearance to someone or something."},{"term":"(to) lose one's head","definition":"To lose self-control or act without thinking clearly."},{"term":"(to) lose one's touch","definition":"To no longer be as skilled or effective at something as you used to be."},{"term":"love at first sight","definition":"Feeling an instant romantic attraction when seeing someone for the first time."},{"term":"(to) make a fool of oneself","definition":"To act in a way that makes you look foolish or embarrassed."},{"term":"(to) make a fortune","definition":"To earn a large sum of money or become wealthy."},{"term":"(to) make a living","definition":"To earn enough money to support yourself financially."},{"term":"(to) make a pig of oneself","definition":"To eat excessively or consume way too much food."},{"term":"(to) make one's day","definition":"To bring someone deep happiness or satisfaction."},{"term":"(to) make out","definition":"To kiss passionately."},{"term":"(to) make time for","definition":"To intentionally set aside space in your schedule for a specific activity or person."},{"term":"(to) mess up","definition":"To make an error or ruin a chance or task."},{"term":"nervous wreck","definition":"Someone who is extremely anxious, tense, or worried."},{"term":"never mind","definition":"An expression telling someone not to worry about something or to forget it because it isn't important."},{"term":"night owl","definition":"Someone who likes to stay up and be active late at night."},{"term":"no hard feelings","definition":"Without resentment, anger, or bitterness."},{"term":"no laughing matter","definition":"Something serious that should not be treated lightly or joked about."},{"term":"Not a chance!","definition":"A strong way to say \"no way\" or that something is impossible."},{"term":"Not on your life!","definition":"A strong refusal meaning \"definitely not.\""},{"term":"Nothing doing","definition":"Used to say that nothing is happening or that something will not happen."},{"term":"nothing to do with (someone or something)","definition":"Having no connection or involvement with a person or thing."},{"term":"no use crying over spilt milk","definition":"There is no point in complaining or feeling regretful about something that already happened and cannot be undone."},{"term":"no wonder","definition":"Used to say that something is unsurprising or makes complete sense."},{"term":"now you're talking","definition":"An expression used to show approval or agreement because someone finally said something good or right."},{"term":"nuts and bolts","definition":"The practical details or core parts of how something works."},{"term":"on a shoestring","definition":"Operating with very little money or a tight budget."},{"term":"on the job","definition":"Working or actively performing your duties."},{"term":"one's heart goes out to (someone)","definition":"Feeling sympathy or pity for someone in a difficult situation."},{"term":"out of the question","definition":"Completely impossible or not an option."},{"term":"pain in the neck","definition":"Something or someone irritating or annoying."},{"term":"piece of cake","definition":"Very easy to do."},{"term":"(to) put the blame on (someone)","definition":"To hold someone else responsible for a fault, mistake, or bad outcome."},{"term":"(to) rant and rave","definition":"To speak loudly and angrily, or complain wildly."},{"term":"rest assured","definition":"Used to reassure someone that they can be confident or certain about something."},{"term":"right away","definition":"At once or immediately."},{"term":"rolling in dough","definition":"Having a great deal of money or being wealthy."},{"term":"second nature","definition":"A habit or skill done so effortlessly and routinely that it feels automatic."},{"term":"(to) sell like hotcakes","definition":"To sell very quickly or be in high demand."},{"term":"(to) set the record straight","definition":"To clarify facts and correct a false or inaccurate story."},{"term":"small fortune","definition":"A sizable or substantial amount of money."},{"term":"(to) stop by","definition":"To drop in for a short visit."},{"term":"(to) strike it rich","definition":"To suddenly gain wealth or major financial success."},{"term":"taken aback","definition":"Caught off guard or surprised, usually in an unpleasant or negative way."},{"term":"that's the way the cookie crumbles","definition":"Used to accept an unfortunate outcome that cannot be changed."},{"term":"three sheets to the wind","definition":"Intoxicated or drunk."},{"term":"(to) be in charge of","definition":"Having responsibility or authority over someone or something."},{"term":"(to) be in good hands","definition":"Being cared for or managed by capable, trustworthy people."},{"term":"(to) be nuts about","definition":"To really like or be enthusiastic about something or someone."},{"term":"(to) be or (to) get in touch with (someone)","definition":"To contact or communicate with someone."},{"term":"(to) be out of it","definition":"Not aware of or familiar with current trends or modern habits."},{"term":"(to) be out of practice","definition":"No longer performing a skill well because you haven't done it recently."},{"term":"(to) be sick and tired of","definition":"Completely bored, annoyed, or fed up with someone or something."},{"term":"(to) be sitting pretty","definition":"Being in a favorable or comfortable situation, often financially."},{"term":"(to) be on a winning streak","definition":"Experiencing a series of consecutive successes or victories."},{"term":"(to) have a big head","definition":"Being overly proud or arrogant."},{"term":"(to) have a one-track mind","definition":"Focusing on just one topic, thought, or activity."},{"term":"(to) pick up","definition":"To learn or acquire a new skill or habit."},{"term":"(to) pitch in","definition":"To contribute help or join in a task."},{"term":"(to) plug away (at something)","definition":"To keep working steadily or trying on a routine or difficult task."},{"term":"(to) pull an all-nighter","definition":"To stay awake all night working or studying."},{"term":"(to) roll up one's sleeves","definition":"To get ready to work hard on a task."},{"term":"(to) round up","definition":"To bring people together or gather a group."},{"term":"rule of thumb","definition":"A practical, general guideline based on experience rather than a strict rule."},{"term":"(to) run around","definition":"To move from place to place quickly or busily."},{"term":"(to) sit tight","definition":"To remain where you are and wait patiently."},{"term":"sold out","definition":"Completely sold with no items or tickets remaining."},{"term":"(to) stay up","definition":"To remain awake instead of going to sleep."},{"term":"sure thing","definition":"Something certain to happen or an easy agreement."},{"term":"(to) sweep (something) under the rug","definition":"To conceal or ignore an unpleasant issue or scandal instead of dealing with it openly."},{"term":"sweet tooth","definition":"A strong liking for sweet or sugary foods."},{"term":"(to) sweeten the deal","definition":"To add extra perks or incentives to make an offer more appealing."},{"term":"(to) take a break","definition":"To pause an activity for a short rest."},{"term":"(to) take off","definition":"To suddenly become popular or grow rapidly."},{"term":"take it or leave it","definition":"An ultimatum to accept or turn down an offer, often a final one."},{"term":"(to) take over","definition":"To step in and assume control or responsibility."},{"term":"tall order","definition":"A difficult demand, task, or goal to fulfill."},{"term":"things are looking up","definition":"The situation or circumstances are starting to get better."},{"term":"(to) throw the book at someone","definition":"To punish or scold someone heavily or with full severity."},{"term":"to tell you the truth","definition":"Used when speaking candidly, honestly, or admitting something."},{"term":"too many cooks spoil the broth","definition":"Having too many people try to manage or work on the same task can ruin the outcome."},{"term":"track record","definition":"Past achievements, results, or performance over time."},{"term":"(to) treat (someone) like dirt","definition":"To treat someone badly or disrespectfully."},{"term":"tricks of the trade","definition":"Smart tips or shortcuts learned through experience in a field or job."},{"term":"(to) turn off","definition":"To cause someone to feel strong dislike, disgust, or lack of interest."},{"term":"(to) twist (someone's) arm","definition":"To convince or persuade someone to do something."},{"term":"well off","definition":"Prosperous, wealthy, or financially comfortable."},{"term":"What's up?","definition":"A casual greeting used to ask what is happening or what is new."},{"term":"(to) wine and dine","definition":"To entertain someone with good food and drink, often at an expensive meal or evening out."},{"term":"(to) work one's tail off","definition":"To work extremely hard."},{"term":"(to) work out","definition":"To solve a problem or find a resolution."},{"term":"worth one's while","definition":"Deserving of the time or effort you put into it."},{"term":"(to) wrap up","definition":"To finish or bring to a close."},{"term":"you can say that again","definition":"An expression used to strongly agree with what someone just said."},{"term":"your guess is as good as mine","definition":"Used to say that you have no more idea or information than the other person."}];
+    const $ = (id) => document.getElementById(id);
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let missed = [];
+    let quizPool = expressions;
+
+    function shuffle(list) {
+      const copy = [...list];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(pool = expressions) {
+      quizPool = pool;
+      const requested = Number($("questionCount").value);
+      const selected = pool.length === expressions.length ? shuffle(pool).slice(0, requested) : shuffle(pool);
+      quizQuestions = shuffle(selected);
+      currentIndex = 0;
+      score = 0;
+      missed = [];
+      $("score").textContent = "0";
+      $("quizView").style.display = "block";
+      $("resultView").classList.remove("show");
+      $("retryMissedBtn").style.display = "none";
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const question = quizQuestions[currentIndex];
+      const options = shuffle([
+        question,
+        ...shuffle(expressions.filter(item => item.term !== question.term)).slice(0, 3)
+      ]);
+      $("definition").textContent = question.definition;
+      $("options").innerHTML = "";
+      $("feedback").className = "feedback";
+      $("feedback").innerHTML = "";
+      $("hint").textContent = "Select one answer to see the correct expression.";
+      $("nextBtn").disabled = true;
+      $("nextBtn").textContent = currentIndex === quizQuestions.length - 1 ? "See results →" : "Next question →";
+      options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        button.innerHTML = `<span class="letter">${String.fromCharCode(65 + index)}</span><span></span>`;
+        button.lastElementChild.textContent = option.term;
+        button.addEventListener("click", () => checkAnswer(option, question, button));
+        $("options").appendChild(button);
+      });
+      updateProgress();
+    }
+
+    function checkAnswer(chosen, question, chosenButton) {
+      if (answered) return;
+      answered = true;
+      const isCorrect = chosen.term === question.term;
+      const allButtons = [...$("options").querySelectorAll("button")];
+      allButtons.forEach(button => {
+        button.disabled = true;
+        const label = button.lastElementChild.textContent;
+        if (label === question.term) button.classList.add("correct");
+        else if (button === chosenButton && !isCorrect) button.classList.add("wrong");
+        else button.classList.add("muted");
+      });
+      if (isCorrect) {
+        score++;
+        $("score").textContent = String(score);
+        $("feedback").className = "feedback show good";
+        $("feedback").innerHTML = `<strong>✓ Correct!</strong><span class="answer-term">${escapeHTML(question.term)}</span><span>${escapeHTML(question.definition)}</span>`;
+      } else {
+        missed.push(question);
+        $("feedback").className = "feedback show bad";
+        $("feedback").innerHTML = `<strong>✕ Not quite. The correct answer is:</strong><span class="answer-term">${escapeHTML(question.term)}</span><span>${escapeHTML(question.definition)}</span>`;
+      }
+      $("hint").textContent = isCorrect ? "Well done! Continue to the next question." : "Take a moment to remember this expression.";
+      $("nextBtn").disabled = false;
+      updateProgress();
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[char]));
+    }
+
+    function updateProgress() {
+      const total = quizQuestions.length;
+      const done = answered ? currentIndex + 1 : currentIndex;
+      const pct = Math.round((done / total) * 100);
+      $("progressText").textContent = `Question ${Math.min(currentIndex + 1, total)} of ${total}`;
+      $("progressPercent").textContent = `${pct}%`;
+      $("progressFill").style.width = `${pct}%`;
+      $("remaining").textContent = String(total - done);
+    }
+
+    function nextQuestion() {
+      if (!answered) return;
+      if (currentIndex < quizQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      $("quizView").style.display = "none";
+      $("resultView").classList.add("show");
+      const total = quizQuestions.length;
+      const percent = Math.round((score / total) * 100);
+      $("finalScore").textContent = `${score} / ${total}`;
+      $("finalPercent").textContent = `${percent}% correct`;
+      $("resultMessage").textContent = percent >= 85 ? "Excellent work! You know these expressions very well." : percent >= 60 ? "Good job! Review the expressions you missed and keep practicing." : "Keep practicing. Repetition will help these expressions stick.";
+      if (missed.length) {
+        $("review").innerHTML = `<h3>Expressions to review (${missed.length})</h3>` + missed.map(item => `<div class="review-item"><strong>${escapeHTML(item.term)}</strong>${escapeHTML(item.definition)}</div>`).join("");
+        $("retryMissedBtn").style.display = "inline-block";
+      } else {
+        $("review").innerHTML = "<h3>Perfect score! You got every question right.</h3>";
+        $("retryMissedBtn").style.display = "none";
+      }
+    }
+
+    $("nextBtn").addEventListener("click", nextQuestion);
+    $("retryBtn").addEventListener("click", () => startQuiz(expressions));
+    $("retryMissedBtn").addEventListener("click", () => {
+      $("questionCount").value = String(Math.min(quizQuestions.length, 190));
+      startQuiz(missed);
+    });
+    $("questionCount").addEventListener("change", () => startQuiz(expressions));
+
+    // Start automatically with all 190 expressions in a newly shuffled order.
+    startQuiz(expressions);
+  </script>
+</body>
+</html>
